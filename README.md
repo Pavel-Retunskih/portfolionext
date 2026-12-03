@@ -1,42 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [
-`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Портфолио — Pavel Retunskih
 
-## Getting Started
+🌐 **[portfolio-umber-psi-73.vercel.app](https://portfolio-umber-psi-73.vercel.app)**
 
-First, run the development server:
+Личный сайт-портфолио в стилистике редактора кода: обо мне, проекты,
+сниппеты кода и форма связи. Next.js 15 (App Router), TypeScript, Tailwind CSS.
+
+![Главная страница](./docs/screenshot.png)
+
+## Что внутри
+
+**Игра «Змейка» на главной.**
+Игровой цикл на `setInterval`, а актуальное состояние (змейка, направление,
+еда) хранится в `useRef`, чтобы цикл не захватывал устаревшие значения
+из замыканий. Разворот на 180° блокируется, еда не появляется на теле змейки.
+Управление стрелками и экранными кнопками.
+
+**Проекты с фильтрацией на сервере.**
+Страница проектов — серверный компонент: выбранные технологии хранятся
+в `searchParams`, фильтрация выполняется на сервере, поэтому состояние
+фильтра живёт в URL и им можно поделиться ссылкой.
+
+**Сниппеты кода из GitHub Gists.**
+Route Handlers проксируют GitHub API с токеном на сервере — токен не попадает
+в браузер. Прокси содержимого принимает только HTTPS и хосты из белого списка
+(`api.github.com`, `gist.githubusercontent.com`, `raw.githubusercontent.com`),
+чтобы его нельзя было использовать для запросов на произвольные адреса.
+Подсветка синтаксиса — Prism.
+
+**Форма связи → Telegram.**
+React Hook Form + Zod на клиенте, отправка через Route Handler в Telegram Bot API:
+сообщения с сайта приходят прямо в мессенджер.
+
+**Раздел «Обо мне»** — динамические маршруты `about_me/[slug]` с данными
+из API-роута; состояния загрузки через `loading.tsx` и скелетоны карточек сниппетов.
+
+**Адаптивность** — отдельное мобильное меню и бургер, кастомные скроллбары.
+
+## Стек
+
+Next.js 15 (App Router, Route Handlers, Turbopack) · React 19 · TypeScript ·
+Tailwind CSS · Radix UI · React Hook Form · Zod · Embla Carousel ·
+Prism / react-syntax-highlighter · Vercel Analytics и Speed Insights ·
+Next Bundle Analyzer
+
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Переменные окружения:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Переменная | Назначение |
+|---|---|
+| `BOT_TOKEN`, `CHAT_ID` | Telegram-бот для формы связи |
+| `GITHUB_GISTS_TOKEN`, `GITHUB_GISTS_URL` | Загрузка сниппетов из GitHub Gists |
+| `API_URL` | Базовый адрес сайта для серверных запросов к API-роутам |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically
-optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Анализ бандла: `npm run analyze`.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions
-are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use
-the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
-from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for
-more details.
+Дизайн — на основе шаблона из Figma Community.
+Другие проекты: **[Zapison](https://github.com/Pavel-Retunskih/zapison-showcase)** —
+платформа онлайн-записи к мастерам (Next.js + NestJS, в проде).
